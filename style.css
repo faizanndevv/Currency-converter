@@ -1,0 +1,1156 @@
+/* =========================================================
+   CURRENCY CONVERTER — PREMIUM CSS
+   ========================================================= */
+
+/* =========================
+   RESET
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    font-family:
+        "Poppins",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            rgba(91, 95, 239, 0.10) 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(139, 92, 246, 0.10) 0%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(34, 197, 94, 0.03) 0%,
+            transparent 50%
+        ),
+        #f4f7fe;
+
+    color: #1f2937;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BACKGROUND EFFECT
+   ========================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    top: -50%;
+    left: -50%;
+
+    width: 200%;
+    height: 200%;
+
+    background:
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(91, 95, 239, 0.035),
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(139, 92, 246, 0.035),
+            transparent 50%
+        );
+
+    animation: backgroundMove 20s ease-in-out infinite alternate;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes backgroundMove {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate(2%, 2%) rotate(3deg);
+    }
+}
+
+
+/* =========================
+   MAIN CONTAINER
+   ========================= */
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 48px 44px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    border-radius: 42px;
+
+    box-shadow:
+        0 35px 90px -25px rgba(0, 0, 0, 0.16),
+        0 15px 40px -15px rgba(91, 95, 239, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    animation: containerEntrance 0.8s ease-out both;
+}
+
+@keyframes containerEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================
+   ANIMATED BORDER
+   ========================= */
+
+.container::before {
+    content: "";
+
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 42px;
+
+    padding: 2px;
+
+    background:
+        conic-gradient(
+            from 0deg,
+            transparent,
+            rgba(91, 95, 239, 0.12),
+            rgba(139, 92, 246, 0.12),
+            rgba(34, 197, 94, 0.06),
+            transparent
+        );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask-composite: exclude;
+
+    animation: borderRotate 8s linear infinite;
+
+    opacity: 0.7;
+
+    /* IMPORTANT */
+    pointer-events: none;
+}
+
+@keyframes borderRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================
+   CONTAINER GLOW
+   ========================= */
+
+.container::after {
+    content: "";
+
+    position: absolute;
+
+    top: -25%;
+    right: -25%;
+
+    width: 65%;
+    height: 65%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(91, 95, 239, 0.07),
+            transparent 70%
+        );
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   HEADING
+   ========================= */
+
+h2 {
+    position: relative;
+    z-index: 2;
+
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    font-size: 2.15rem;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: -0.035em;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1f2937 0%,
+            #374151 60%,
+            #4b5563 100%
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    animation: headingAnimation 0.8s ease-out 0.2s both;
+}
+
+@keyframes headingAnimation {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+h2::after {
+    content: "";
+
+    display: block;
+
+    width: 65px;
+    height: 4px;
+
+    margin-top: 10px;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #5b5fef,
+            #8b5cf6,
+            #22c55e
+        );
+
+    animation: lineAnimation 0.8s ease-out 0.5s both;
+}
+
+@keyframes lineAnimation {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+
+    to {
+        width: 65px;
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   FORM
+   ========================= */
+
+form {
+    position: relative;
+    z-index: 5;
+
+    margin-top: 40px;
+}
+
+
+/* =========================
+   AMOUNT
+   ========================= */
+
+.amount {
+    position: relative;
+    z-index: 5;
+}
+
+.amount p {
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    font-size: 0.78rem;
+
+    font-weight: 600;
+
+    color: #6b7280;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.06em;
+}
+
+.amount input {
+    display: block;
+
+    width: 100%;
+    height: 76px;
+
+    padding: 0 22px;
+
+    font-family: inherit;
+
+    font-size: 1.3rem;
+
+    font-weight: 600;
+
+    color: #1f2937;
+
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 2px solid #e5e7eb;
+
+    border-radius: 22px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.025);
+}
+
+.amount input:focus {
+    border-color: #5b5fef;
+
+    box-shadow:
+        0 0 0 5px rgba(91, 95, 239, 0.08),
+        0 10px 25px rgba(91, 95, 239, 0.10);
+
+    transform: translateY(-1px);
+}
+
+
+/* Remove number arrows */
+
+.amount input::-webkit-inner-spin-button,
+.amount input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* =========================
+   DROPDOWN ROW
+   ========================= */
+
+.dropdown {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-top: 36px;
+}
+
+
+/* =========================
+   FROM / TO
+   ========================= */
+
+.dropdown .from,
+.dropdown .to {
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.dropdown .from p,
+.dropdown .to p {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 0.72rem;
+
+    font-weight: 600;
+
+    color: #6b7280;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.07em;
+}
+
+
+/* =========================
+   SELECT CONTAINER
+   ========================= */
+
+.select-container {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 62px;
+
+    padding: 6px 12px 6px 8px;
+
+    gap: 10px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 2px solid #e5e7eb;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.025);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    /*
+       IMPORTANT:
+       Do NOT use overflow:hidden here.
+       It can interfere with dropdown visuals.
+    */
+
+    overflow: visible;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   SELECT GLOW BORDER
+   ========================= */
+
+.select-container::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -2px;
+
+    border-radius: 22px;
+
+    padding: 2px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b5fef,
+            #8b5cf6,
+            #22c55e
+        );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask-composite: exclude;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+
+    /*
+       ⭐ MOST IMPORTANT FIX
+       This pseudo-element must NEVER
+       capture mouse clicks.
+    */
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.select-container:hover::before {
+    opacity: 0.6;
+}
+
+.select-container:hover {
+    border-color: #d9dcff;
+
+    box-shadow:
+        0 7px 20px rgba(91, 95, 239, 0.08);
+
+    transform: translateY(-2px);
+}
+
+.select-container:focus-within {
+    border-color: #5b5fef;
+
+    box-shadow:
+        0 0 0 5px rgba(91, 95, 239, 0.07),
+        0 10px 25px rgba(91, 95, 239, 0.08);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   FLAG
+   ========================= */
+
+.select-container img {
+    position: relative;
+    z-index: 2;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    border: 1px solid rgba(0, 0, 0, 0.04);
+
+    box-shadow:
+        0 3px 9px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease;
+}
+
+.select-container:hover img {
+    transform: scale(1.06);
+}
+
+
+/* =========================
+   SELECT
+   ========================= */
+
+.select-container select {
+    position: relative;
+    z-index: 10;
+
+    display: block;
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 48px;
+
+    padding: 0 30px 0 0;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    color: #1f2937;
+
+    background-color: transparent;
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
+
+    /*
+       Custom arrow
+    */
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' stroke='%236B7280' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+
+    background-position:
+        right 2px center;
+
+    background-size: 14px 9px;
+}
+
+
+/* Select hover */
+
+.select-container select:hover {
+    color: #5b5fef;
+}
+
+
+/* Select focus */
+
+.select-container select:focus {
+    color: #5b5fef;
+}
+
+
+/* Dropdown options */
+
+.select-container select option {
+    padding: 10px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    color: #1f2937;
+
+    background: #ffffff;
+}
+
+
+/* =========================
+   SWAP BUTTON
+   ========================= */
+
+i.fa-arrow-right-arrow-left {
+    position: relative;
+    z-index: 30;
+
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 5px;
+
+    color: #ffffff;
+
+    font-size: 1.1rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b5fef,
+            #8b5cf6
+        );
+
+    border: 2px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 8px 25px rgba(91, 95, 239, 0.28);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+i.fa-arrow-right-arrow-left:hover {
+    transform: rotate(180deg) scale(1.08);
+
+    box-shadow:
+        0 12px 32px rgba(91, 95, 239, 0.35);
+}
+
+i.fa-arrow-right-arrow-left:active {
+    transform: rotate(180deg) scale(0.94);
+}
+
+
+/* =========================
+   MESSAGE
+   ========================= */
+
+.msg {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 70px;
+
+    margin: 32px 0 28px;
+
+    padding: 14px 20px;
+
+    text-align: center;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    color: #1f2937;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(91, 95, 239, 0.055),
+            rgba(139, 92, 246, 0.035)
+        );
+
+    border: 1px solid rgba(91, 95, 239, 0.10);
+
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.msg:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(91, 95, 239, 0.06);
+}
+
+
+/* =========================
+   BUTTON
+   ========================= */
+
+form button {
+    position: relative;
+    z-index: 5;
+
+    display: block;
+
+    width: 100%;
+    height: 62px;
+
+    padding: 0 20px;
+
+    border: none;
+    outline: none;
+
+    border-radius: 22px;
+
+    font-family: inherit;
+
+    font-size: 1.05rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.01em;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b5fef 0%,
+            #8b5cf6 100%
+        );
+
+    box-shadow:
+        0 10px 30px rgba(91, 95, 239, 0.25);
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+form button::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f52e6,
+            #7a4ce6,
+            #22c55e
+        );
+
+    opacity: 0;
+
+    transition: opacity 0.35s ease;
+
+    pointer-events: none;
+}
+
+form button:hover::before {
+    opacity: 1;
+}
+
+form button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 16px 38px rgba(91, 95, 239, 0.30);
+}
+
+form button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+
+/* =========================
+   BUTTON TEXT
+   ========================= */
+
+form button {
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 450px;
+
+        padding: 40px 30px;
+
+        border-radius: 34px;
+    }
+
+    .container::before {
+        border-radius: 34px;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+    }
+
+    .dropdown {
+        gap: 10px;
+    }
+
+    .select-container {
+        min-height: 58px;
+
+        border-radius: 19px;
+    }
+
+    .select-container::before {
+        border-radius: 19px;
+    }
+
+    .select-container img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .select-container select {
+        font-size: 0.92rem;
+    }
+
+    i.fa-arrow-right-arrow-left {
+        width: 48px;
+        height: 48px;
+
+        font-size: 1rem;
+    }
+
+    .msg {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 14px;
+    }
+
+    .container {
+        max-width: 100%;
+
+        padding: 30px 20px 28px;
+
+        border-radius: 28px;
+    }
+
+    .container::before {
+        border-radius: 28px;
+    }
+
+    h2 {
+        font-size: 1.55rem;
+    }
+
+    h2::after {
+        width: 48px;
+        height: 3px;
+
+        margin-top: 7px;
+    }
+
+    form {
+        margin-top: 30px;
+    }
+
+    .amount input {
+        height: 58px;
+
+        padding: 0 16px;
+
+        font-size: 1.05rem;
+
+        border-radius: 18px;
+    }
+
+    .dropdown {
+        gap: 7px;
+
+        margin-top: 28px;
+    }
+
+    .dropdown .from p,
+    .dropdown .to p {
+        margin-bottom: 6px;
+
+        font-size: 0.62rem;
+    }
+
+    .select-container {
+        min-height: 52px;
+
+        padding: 5px 8px 5px 6px;
+
+        gap: 7px;
+
+        border-radius: 17px;
+    }
+
+    .select-container::before {
+        border-radius: 17px;
+    }
+
+    .select-container img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .select-container select {
+        height: 42px;
+
+        padding-right: 24px;
+
+        font-size: 0.82rem;
+
+        background-size: 11px 7px;
+    }
+
+    i.fa-arrow-right-arrow-left {
+        width: 42px;
+        height: 42px;
+
+        margin-bottom: 5px;
+
+        font-size: 0.85rem;
+    }
+
+    .msg {
+        min-height: 58px;
+
+        margin: 24px 0 22px;
+
+        padding: 10px 12px;
+
+        font-size: 0.82rem;
+
+        border-radius: 17px;
+    }
+
+    form button {
+        height: 56px;
+
+        border-radius: 18px;
+
+        font-size: 0.92rem;
+    }
+}
+
+
+/* =========================
+   VERY SMALL MOBILE
+   ========================= */
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    .dropdown {
+        gap: 5px;
+    }
+
+    .select-container {
+        padding-left: 5px;
+        padding-right: 5px;
+
+        gap: 5px;
+    }
+
+    .select-container img {
+        width: 27px;
+        height: 27px;
+    }
+
+    .select-container select {
+        font-size: 0.74rem;
+
+        padding-right: 20px;
+    }
+
+    i.fa-arrow-right-arrow-left {
+        width: 38px;
+        height: 38px;
+
+        font-size: 0.75rem;
+    }
+
+    .msg {
+        font-size: 0.75rem;
+    }
+
+    form button {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+}
